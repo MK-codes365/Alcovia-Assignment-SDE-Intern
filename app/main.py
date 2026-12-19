@@ -1,7 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from app.policy import auth_caller
@@ -11,8 +10,7 @@ from app.tools import TOOL_DEFS, get_tool_specs
 
 
 app = FastAPI(title="Alcovia Tool Layer")
-STATIC_DIR = BASE_DIR / "static"
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 ERROR_STATUS = {
     "forbidden": 403,
@@ -51,7 +49,17 @@ async def handle_request_validation(_: Request, exc: RequestValidationError) -> 
 
 @app.get("/")
 def playground():
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/styles.css")
+def playground_css():
+    return FileResponse(FRONTEND_DIR / "styles.css")
+
+
+@app.get("/app.js")
+def playground_js():
+    return FileResponse(FRONTEND_DIR / "app.js")
 
 
 @app.get("/tools")

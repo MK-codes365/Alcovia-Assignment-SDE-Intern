@@ -23,7 +23,7 @@ Run tests: `pytest -v` (30 tests). Endpoints: `GET /tools`, `POST /tools/<tool_n
 ## Project Layout
 
 - `app/` — `main.py` (routes + uniform `{ok, data | error}` envelope), `schemas.py` (Pydantic args with `extra="forbid"`), `store.py` (loads/cleans `data/*.json`, writes `actions_log.jsonl`, `reset()`), `policy.py` (centralized caller auth & student access), `tools.py` (8 handlers + `GET /tools` descriptions).
-- `static/` — Optional zero-dependency playground UI served at `/` that calls the exact HTTP endpoints above.
+- `frontend/` — Optional zero-dependency playground UI served at `/` (with `vercel.json` proxy rewrites for hosting on Vercel).
 - `tests/` — pytest suite covering privacy, messy data, actions, and API contract.
 
 ## What I Found in the Data

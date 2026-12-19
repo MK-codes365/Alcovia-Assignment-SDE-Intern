@@ -38,6 +38,8 @@ def test_playground_home_serves_html(client):
     assert r.status_code == 200
     assert "text/html" in r.headers["content-type"]
     assert "Alcovia Tool Layer" in r.text
+    assert client.get("/styles.css").status_code == 200
+    assert client.get("/app.js").status_code == 200
 
 
 def test_get_tools_returns_all_schemas(client):

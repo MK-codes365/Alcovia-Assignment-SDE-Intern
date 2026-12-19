@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/tools",
+      "destination": "https://alcovia-assignment-sde-intern.onrender.com/tools"
+    },
+    {
+      "source": "/tools/:tool",
+      "destination": "https://alcovia-assignment-sde-intern.onrender.com/tools/:tool"
+    },
+    {
+      "source": "/reset",
+      "destination": "https://alcovia-assignment-sde-intern.onrender.com/reset"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://alcovia-assignment-sde-intern.onrender.com/docs"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://alcovia-assignment-sde-intern.onrender.com/openapi.json"
+    }
+  ]
+}
