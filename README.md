@@ -1,6 +1,33 @@
-# Alcovia Tool Layer
+<p align="center">
+  <img src="./assets/banner.svg" alt="Alcovia Tool Layer Banner" width="100%" />
+</p>
 
-HTTP tool service for the Alcovia assistant built with Python, FastAPI, Pydantic, and pytest. All dates use `data/meta.json` (`2026-12-21T10:00:00+05:30`, IST), never the system clock.
+<p align="center">
+  <a href="https://alcovia-assignment-sde-intern-front.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Playground-Vercel-10b981?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Playground on Vercel" />
+  </a>
+  <a href="https://alcovia-assignment-sde-intern.onrender.com/docs">
+    <img src="https://img.shields.io/badge/Swagger_Docs-Render-60a5fa?style=for-the-badge&logo=swagger&logoColor=0b0e13" alt="Swagger Docs on Render" />
+  </a>
+  <a href="https://alcovia-assignment-sde-intern.onrender.com/tools">
+    <img src="https://img.shields.io/badge/Tool_Schemas-GET_/tools-f59e0b?style=for-the-badge&logo=json&logoColor=0b0e13" alt="GET /tools Schemas" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic" />
+  <img src="https://img.shields.io/badge/Uvicorn-121721?style=flat-square&logo=python&logoColor=34d399" alt="Uvicorn" />
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" alt="pytest" />
+  <img src="https://img.shields.io/badge/HTML_·_CSS_·_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=0b0e13" alt="HTML CSS JS" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=0b0e13" alt="Render" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
+
+HTTP tool service for the Alcovia assistant. All dates use `data/meta.json` (`2026-12-21T10:00:00+05:30`, IST), never the system clock.
+
+**Live Links:** [Playground UI](https://alcovia-assignment-sde-intern-front.vercel.app/) &middot; [API Base (Render)](https://alcovia-assignment-sde-intern.onrender.com) &middot; [Swagger Docs](https://alcovia-assignment-sde-intern.onrender.com/docs) &middot; [GET /tools](https://alcovia-assignment-sde-intern.onrender.com/tools) *(free tier may take ~30–60s to wake after idle)*.
 
 ## Setup & Run
 
