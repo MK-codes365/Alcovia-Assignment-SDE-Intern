@@ -18,11 +18,12 @@ Start (one command):
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Run tests: `pytest -v` (29 tests). Endpoints: `GET /tools`, `POST /tools/<tool_name>`, `POST /reset` (interactive tester at `/docs`). Action tools append successful calls to `actions_log.jsonl`.
+Run tests: `pytest -v` (30 tests). Endpoints: `GET /tools`, `POST /tools/<tool_name>`, `POST /reset` (optional playground UI at `/`, Swagger at `/docs`). Action tools append successful calls to `actions_log.jsonl`.
 
 ## Project Layout
 
 - `app/` — `main.py` (routes + uniform `{ok, data | error}` envelope), `schemas.py` (Pydantic args with `extra="forbid"`), `store.py` (loads/cleans `data/*.json`, writes `actions_log.jsonl`, `reset()`), `policy.py` (centralized caller auth & student access), `tools.py` (8 handlers + `GET /tools` descriptions).
+- `static/` — Optional zero-dependency playground UI served at `/` that calls the exact HTTP endpoints above.
 - `tests/` — pytest suite covering privacy, messy data, actions, and API contract.
 
 ## What I Found in the Data

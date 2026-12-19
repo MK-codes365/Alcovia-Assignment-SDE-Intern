@@ -33,6 +33,13 @@ def test_sample_calls_match_exactly(client):
             assert body == sample["response"], f"Mismatch for {sample['tool']}"
 
 
+def test_playground_home_serves_html(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "Alcovia Tool Layer" in r.text
+
+
 def test_get_tools_returns_all_schemas(client):
     r = client.get("/tools")
     assert r.status_code == 200

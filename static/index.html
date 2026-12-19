@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alcovia Tool Layer — Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-title">Alcovia Tool Layer</div>
+          <div class="brand-sub">Safe backend tools &amp; guardrails for the AI assistant</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="pill pill-time" title="Fixed 'now' timestamp from data/meta.json">
+          <span class="dot"></span>
+          NOW &middot; 2026-12-21 10:00 IST
+        </span>
+        <button id="btn-schema" class="btn btn-ghost" type="button">Schema</button>
+        <a class="btn btn-ghost" href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+        <button id="btn-reset" class="btn btn-danger-ghost" type="button">Reset Data</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Workspace -->
+    <main class="workspace">
+      <!-- Left: Caller & Tools -->
+      <aside class="panel sidebar">
+        <section class="card">
+          <div class="section-label">Caller Identity</div>
+          <div class="role-tabs" role="tablist" aria-label="Caller role">
+            <button type="button" class="role-tab active" data-role="parent">Parent</button>
+            <button type="button" class="role-tab" data-role="teen">Teen</button>
+            <button type="button" class="role-tab" data-role="coach">Coach</button>
+          </div>
+
+          <div id="preset-list" class="preset-list"></div>
+
+          <div class="identity-custom">
+            <div class="field-inline">
+              <label for="caller-id-input">caller_id</label>
+              <input id="caller-id-input" type="text" value="P001" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="field-inline">
+              <label for="role-input">role</label>
+              <input id="role-input" type="text" value="parent" spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+          <p class="hint-micro">Edit manually to test spoofed IDs or invalid roles (e.g. <code>P999</code> / <code>admin</code>).</p>
+        </section>
+
+        <section class="card tools-card">
+          <div class="section-label">
+            Tools <span id="tools-count" class="count-badge">8</span>
+          </div>
+          <div class="tool-group-label">Read Tools</div>
+          <nav id="read-tools" class="tool-nav" aria-label="Read tools"></nav>
+          <div class="tool-group-label">Action Tools</div>
+          <nav id="action-tools" class="tool-nav" aria-label="Action tools"></nav>
+        </section>
+      </aside>
+
+      <!-- Center: Builder & Scenarios -->
+      <section class="panel center">
+        <div class="card runner-card">
+          <div class="runner-head">
+            <div>
+              <div class="tool-title-row">
+                <h1 id="tool-title" class="tool-title">Loading tools...</h1>
+                <span id="tool-kind-badge" class="pill pill-read">READ</span>
+              </div>
+              <p id="tool-endpoint" class="endpoint-line">POST /tools/...</p>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Input mode">
+              <button type="button" class="mode-btn active" data-mode="form">Form</button>
+              <button type="button" class="mode-btn" data-mode="json">Raw JSON</button>
+            </div>
+          </div>
+
+          <p id="tool-desc" class="tool-desc"></p>
+
+          <form id="tool-form" class="tool-form" novalidate>
+            <div id="dynamic-fields" class="dynamic-fields"></div>
+
+            <div id="raw-json-wrap" class="raw-json-wrap hidden">
+              <label for="raw-json-input" class="field-label">args JSON</label>
+              <textarea id="raw-json-input" rows="7" spellcheck="false">{}</textarea>
+            </div>
+
+            <div class="runner-footer">
+              <button id="btn-run" class="btn btn-primary" type="submit">
+                <span>Run Tool</span>
+                <kbd>Ctrl+Enter</kbd>
+              </button>
+              <button id="btn-clear-args" class="btn btn-ghost" type="button">Clear Args</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card scenarios-card">
+          <div class="scenarios-head">
+            <div class="section-label">Try Edge Cases</div>
+            <div class="scenario-tabs">
+              <button type="button" class="scen-tab active" data-cat="all">All</button>
+              <button type="button" class="scen-tab" data-cat="privacy">Privacy</button>
+              <button type="button" class="scen-tab" data-cat="data">Messy Data</button>
+              <button type="button" class="scen-tab" data-cat="action">Actions</button>
+            </div>
+          </div>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </div>
+      </section>
+
+      <!-- Right: Live Response & Call History -->
+      <aside class="panel right">
+        <section class="card response-card">
+          <div class="response-head">
+            <div class="status-strip">
+              <span id="resp-status" class="status-badge status-idle">READY</span>
+              <span id="resp-code" class="code-pill hidden"></span>
+              <span id="resp-latency" class="latency"></span>
+            </div>
+            <div class="resp-actions">
+              <div class="mode-switch" role="tablist" aria-label="Response view">
+                <button type="button" class="view-btn active" data-view="pretty">Formatted</button>
+                <button type="button" class="view-btn" data-view="raw">JSON</button>
+              </div>
+              <button id="btn-copy" class="btn btn-ghost btn-sm" type="button" title="Copy response JSON">Copy</button>
+            </div>
+          </div>
+
+          <div id="resp-pretty" class="resp-body">
+            <div class="empty-state">
+              <div class="empty-title">No call run yet</div>
+              <p>Pick a caller, choose a tool, or click any edge-case card to inspect live responses from the API.</p>
+            </div>
+          </div>
+
+          <pre id="resp-raw" class="resp-raw hidden"></pre>
+        </section>
+
+        <section class="card history-card">
+          <div class="history-head">
+            <div class="section-label">Recent Calls <span id="history-count" class="count-badge">0</span></div>
+            <button id="btn-clear-history" class="link-btn" type="button">Clear</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="history-empty">Your calls in this session appear here.</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Schema Modal -->
+  <div id="schema-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="schema-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="schema-modal-title">GET /tools</h2>
+          <p class="modal-sub">Exact tool descriptions and JSON schemas exposed to an AI model.</p>
+        </div>
+        <button id="btn-close-schema" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <pre id="schema-pre" class="schema-pre"></pre>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
